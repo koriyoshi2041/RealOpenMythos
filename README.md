@@ -42,23 +42,29 @@
 
 ## Why this repo exists
 
-Recently, a developer named **Kye Gomez** published a repository called **[OpenMythos](https://github.com/kyegomez/OpenMythos)** — a PyTorch project that *claims* to be a "first-principles theoretical reconstruction" of an AI model called *Claude Mythos*.
+Every few weeks, the same script runs:
 
-Let us be very clear about what that means:
+1. A major lab ships a new closed model. Weights are private. Architectural details are partial.
+2. Within days, a repository appears on GitHub called `OpenSomething` — a speculative re-implementation built from what little the paper says, plus vibes.
+3. It is announced with language like *"reverse-engineered,"* *"reconstructed,"* *"cracked,"* *"matches the original."* None of these claims are falsifiable — **the original is closed, so nothing can be checked against it.**
+4. Aggregator blogs pick it up. Their headlines quietly drop the word *speculative*. Tech Twitter does the rest.
+5. The star count spikes. The hype peaks. The repo is never trained past toy scale. Two months later, nobody remembers.
 
-> It is **one person's guess** at an architecture Anthropic has said **nothing concrete** about.
-> It is not a leak. It is not a distillation. It is not evidence of anything.
-> It is a 770M-parameter **hypothesis written in code** — then marketed as though it had cracked a secret.
+This is the ***`open-XXX` cargo cult***. Take the prefix of the closed thing you want to ride. Publish your own best guess at it. Describe the guess in confident language. Let the ecosystem launder it.
 
-Within 48 hours, it had been laundered through tech-news aggregators with headlines like *"22-year-old reverse-engineers Claude Mythos"* and *"Open-source clone matches 1.3B model."* None of that is true. Nothing was reverse-engineered. Nothing was cloned. A developer — whose [swarms](https://github.com/kyegomez/swarms) project has a long history of being criticized in ML circles for **repackaging other people's work without clean attribution** — wrote a plausible-looking architecture, published it with confident framing, and let the hype cycle do the rest.
+It isn't really *open-source* in the sense the word used to have. **OpenSSL** is open-source. **OpenStreetMap** is open-source. **OpenBSD** is open-source. *"Open-[name-of-the-closed-thing-we-can't-see]"* is **marketing wearing the costume of open-source**, benefiting from the brand equity of the real thing.
 
-This repository is a peaceful protest against that pattern.
+We just watched this cycle run on a project called **[OpenMythos](https://github.com/kyegomez/OpenMythos)** — a PyTorch repository that positioned itself as a first-principles reconstruction of Anthropic's *Claude Mythos*. The repo's own prose was actually reasonably hedged. The **ecosystem around it** wasn't. Within 48 hours, aggregator headlines had converted *"a plausible guess in code"* into *"reverse-engineered Claude Mythos"* and *"open-source clone matches 1.3B model."* No weights were leaked. No head-to-head benchmark against the real thing is even possible. Nobody knows anything new. And yet a hype wave happened anyway.
 
-**`mythos` (μῦθος)** is a Greek word. It means ***story***. ***Myth***. A structured way humans have explained the world for five thousand years — gods on mountains, serpents in oceans, underworlds where souls are weighed against feathers.
+**This repository is not about any particular person.** It is about a pattern that has played out under many names — Open-this, Open-that, the weekly "we-open-sourced-[closed model]" post on Hacker News — and that, cumulatively, degrades what "open-source" means. Every one of those projects makes it a little harder for genuinely open work to be heard through the noise.
 
-So if you want the real **OpenMythos** — the actual, original, public-domain, peer-reviewed-by-every-generation-that-ever-lived corpus of `mythos` — **you are in the right place.**
+So we did a thing that — we hope — is the opposite of the cargo cult:
 
-No transformers. No benchmarks. No venture capital. Just stories.
+> **`mythos` (μῦθος)** is a Greek word. It means ***story***. ***Myth***. A structured way humans have explained the world for five thousand years — gods on mountains, serpents in oceans, underworlds where souls are weighed against feathers.
+>
+> If you want the real **OpenMythos** — the actual, original, public-domain, peer-reviewed-by-every-generation-that-ever-lived corpus of `mythos` — **you are in the right place.**
+
+No transformers. No benchmarks. No venture capital. No hype half-life. Just stories.
 
 ---
 
@@ -83,18 +89,21 @@ Ten curated chapters covering the great mythologies of the world. Each is a stan
 
 ## Benchmarks
 
-| | **OpenMythos** | **RealOpenMythos** |
+Comparing a typical `open-XXX` speculative-reimplementation project against this repository:
+
+| | **A typical `open-XXX` project** | **RealOpenMythos** |
 |---|---|---|
-| Claims to reconstruct | A private AI architecture | Nothing |
-| Evidence for claims | Vibes | Clay tablets, epic poems, temple inscriptions |
+| Reconstructs | Something no one outside the lab can verify | Nothing — these *are* the originals |
+| Evidence for claims | The paper, plus vibes | Clay tablets, epic poems, temple inscriptions, living practice |
 | Parameters | 770M | Zero |
-| Falsifiable | No (Anthropic won't confirm) | Yes (go read Hesiod) |
-| Peer review | Reddit upvotes | ~2,800 years of continuous scholarship |
+| Falsifiable | No (the real thing is closed) | Yes (go read Hesiod) |
+| Peer review | Aggregator upvotes | Millennia of continuous scholarship |
 | GPU hours | Many | None |
-| Attribution | [Contested](https://github.com/kyegomez/swarms/issues) | [Every file cites its sources](./mythos/) |
+| Relationship to the original | Speculative reimplementation | Authored by the humans who lived it |
 | Runtime | PyTorch 2.x | Your eyeballs |
 | Context window | 8k tokens | The entire human imagination |
-| Inference cost | $$$ | $0.00 |
+| Expected time until forgotten | ~60 days | ~3,000 years and counting |
+| Inference cost | Cloud credits | $0.00 |
 | Actually contains `mythos` | No | Yes |
 
 ---
@@ -116,8 +125,11 @@ That's it. No `requirements.txt`. No `config.yaml`. No `wandb` login.
 **Q: Does this repo contain any machine-learning code?**
 A: No. That is the point.
 
-**Q: Are you attacking Kye Gomez personally?**
-A: No. We are attacking a *pattern* — the pattern of releasing speculative work with reverse-engineered-sounding framing, then riding a wave of aggregator headlines that launder speculation into fact. Many developers do this. It makes the ecosystem worse. We wrote real mythology instead.
+**Q: Is this personal?**
+A: No. No individual developer is the target here. The target is a **pattern** — the pattern of releasing speculative work with reverse-engineered-sounding framing, then letting aggregator headlines launder speculation into fact. Many people have done versions of this under many `open-XXX` names; many more will. Each instance makes genuine open-source work a little harder to hear. We wrote real mythology as the counter-move, not a diss track.
+
+**Q: Aren't you piggybacking on OpenMythos for attention the same way you accuse it of piggybacking on Claude?**
+A: Fair point, and partially guilty. The name *RealOpenMythos* is a deliberate pun, and the repo exists because the hype wave was visible. The difference, we'd argue, is that the content inside this repo **delivers exactly what the label says**: actual *mythos*. You can verify that by reading it. That's the test we wish more `open-XXX` projects would be held to.
 
 **Q: Is the mythology in here accurate?**
 A: Each chapter cites its primary sources (the *Theogony*, the *Eddas*, the *Popol Vuh*, the *Kojiki*, etc.) and standard secondary scholarship. Myths have variants by region and era; we flag the major ones. Corrections and pull requests are welcome — from actual experts, not from scrapers.
