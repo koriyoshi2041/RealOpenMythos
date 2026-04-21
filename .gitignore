@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.zed/
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Scratch
+/scratch/
+/tmp/
+*.tmp
+*.bak
+
+# Anything someone might accidentally drop in here
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.local
+venv/
+.venv/
+
+# Deliberately NOT ignored:
+# - *.md (this repo is made of them)
+# - LICENSE
+# - README.md
